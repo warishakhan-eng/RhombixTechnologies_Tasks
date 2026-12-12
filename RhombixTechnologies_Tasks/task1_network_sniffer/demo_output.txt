@@ -1,0 +1,138 @@
+Rhombix Technologies | Basic Network Sniffer
+Reading: sample_capture.pcap
+[!] Payloads, pcaps and logs may contain private data (--payload redacts Cookie/Authorization only). Keep them secure.
+--------------------------------------------------------------
+
+[#1] 11:46:03.339  ARP   42 bytes
+    Ethernet : aa:bb:cc:11:22:33 -> ff:ff:ff:ff:ff:ff  (type 0x0806)
+    ARP      : who-has (request)  192.168.1.10 / aa:bb:cc:11:22:33 -> 192.168.1.1
+
+[#2] 11:46:03.339  DNS   71 bytes
+    Ethernet : aa:bb:cc:11:22:33 -> dd:ee:ff:44:55:66  (type 0x0800)
+    IPv4     : 192.168.1.10 -> 8.8.8.8  proto=UDP ttl=64 len=57 id=1
+    UDP      : 51000 -> 53 (DNS)  len=37
+    DNS      : query for example.com.
+
+[#3] 11:46:03.340  DNS   98 bytes
+    Ethernet : dd:ee:ff:44:55:66 -> aa:bb:cc:11:22:33  (type 0x0800)
+    IPv4     : 8.8.8.8 -> 192.168.1.10  proto=UDP ttl=64 len=84 id=1
+    UDP      : 53 (DNS) -> 51000  len=64
+    DNS      : response -> 93.184.216.34
+
+[#4] 11:46:03.340  TCP   54 bytes
+    Ethernet : aa:bb:cc:11:22:33 -> dd:ee:ff:44:55:66  (type 0x0800)
+    IPv4     : 192.168.1.10 -> 93.184.216.34  proto=TCP ttl=64 len=40 id=1
+    TCP      : 52000 -> 80 (HTTP)  flags=[SYN] seq=100 ack=0 win=8192
+
+[#5] 11:46:03.340  TCP   54 bytes
+    Ethernet : dd:ee:ff:44:55:66 -> aa:bb:cc:11:22:33  (type 0x0800)
+    IPv4     : 93.184.216.34 -> 192.168.1.10  proto=TCP ttl=64 len=40 id=1
+    TCP      : 80 (HTTP) -> 52000  flags=[SYN+ACK] seq=500 ack=101 win=8192
+
+[#6] 11:46:03.340  HTTP  119 bytes
+    Ethernet : aa:bb:cc:11:22:33 -> dd:ee:ff:44:55:66  (type 0x0800)
+    IPv4     : 192.168.1.10 -> 93.184.216.34  proto=TCP ttl=64 len=105 id=1
+    TCP      : 52000 -> 80 (HTTP)  flags=[PSH+ACK] seq=101 ack=501 win=8192
+    HTTP     : GET /index.html HTTP/1.1
+               Host: example.com
+               User-Agent: demo
+    Payload  : 65 bytes
+      0000  47 45 54 20 2f 69 6e 64 65 78 2e 68 74 6d 6c 20  GET /index.html 
+      0010  48 54 54 50 2f 31 2e 31 0d 0a 48 6f 73 74 3a 20  HTTP/1.1..Host: 
+      0020  65 78 61 6d 70 6c 65 2e 63 6f 6d 0d 0a 55 73 65  example.com..Use
+      0030  72 2d 41 67 65 6e 74 3a 20 64 65 6d 6f 0d 0a 0d  r-Agent: demo...
+      0040  0a                                               .
+
+[#7] 11:46:03.340  TCP   54 bytes
+    Ethernet : aa:bb:cc:11:22:33 -> dd:ee:ff:44:55:66  (type 0x0800)
+    IPv4     : 192.168.1.10 -> 142.250.0.1  proto=TCP ttl=64 len=40 id=1
+    TCP      : 52100 -> 443 (HTTPS)  flags=[SYN] seq=0 ack=0 win=8192
+
+[#8] 11:46:03.340  ICMP  42 bytes
+    Ethernet : aa:bb:cc:11:22:33 -> dd:ee:ff:44:55:66  (type 0x0800)
+    IPv4     : 192.168.1.10 -> 8.8.4.4  proto=ICMP ttl=64 len=28 id=1
+    ICMP     : type=8 (Echo Request) code=0
+
+[#9] 11:46:03.341  ICMP  42 bytes
+    Ethernet : dd:ee:ff:44:55:66 -> aa:bb:cc:11:22:33  (type 0x0800)
+    IPv4     : 8.8.4.4 -> 192.168.1.10  proto=ICMP ttl=64 len=28 id=1
+    ICMP     : type=0 (Echo Reply) code=0
+
+[#10] 11:46:03.341  HTTP  150 bytes
+    Ethernet : aa:bb:cc:11:22:33 -> dd:ee:ff:44:55:66  (type 0x0800)
+    IPv4     : 192.168.1.10 -> 93.184.216.34  proto=TCP ttl=64 len=136 id=1
+    TCP      : 52001 -> 80 (HTTP)  flags=[PSH+ACK] seq=0 ack=0 win=8192
+    HTTP     : GET /login HTTP/1.1
+               Host: example.com
+               Cookie: [hidden - use --show-secrets]
+               Authorization: [hidden - use --show-secrets]
+    Payload  : 96 bytes
+      0000  47 45 54 20 2f 6c 6f 67 69 6e 20 48 54 54 50 2f  GET /login HTTP/
+      0010  31 2e 31 0d 0a 48 6f 73 74 3a 20 65 78 61 6d 70  1.1..Host: examp
+      0020  6c 65 2e 63 6f 6d 0d 0a 43 6f 6f 6b 69 65 3a 20  le.com..Cookie: 
+      0030  5b 68 69 64 64 65 6e 5d 0d 0a 41 75 74 68 6f 72  [hidden]..Author
+      0040  69 7a 61 74 69 6f 6e 3a 20 5b 68 69 64 64 65 6e  ization: [hidden
+      0050  5d 0d 0a 0d 0a                                   ]....
+
+[#11] 11:46:03.341  ICMPv6 62 bytes
+    Ethernet : aa:bb:cc:11:22:33 -> dd:ee:ff:44:55:66  (type 0x86dd)
+    IPv6     : fe80::1 -> fe80::2  next-header=58 hop-limit=64
+    ICMPv6   : Echo Request
+
+[#12] 11:46:03.341  ICMPv6 62 bytes
+    Ethernet : dd:ee:ff:44:55:66 -> aa:bb:cc:11:22:33  (type 0x86dd)
+    IPv6     : fe80::2 -> fe80::1  next-header=58 hop-limit=64
+    ICMPv6   : Echo Reply
+
+[#13] 11:46:03.341  ICMPv6 78 bytes
+    Ethernet : aa:bb:cc:11:22:33 -> 33:33:ff:00:00:02  (type 0x86dd)
+    IPv6     : fe80::1 -> ff02::1:ff00:2  next-header=58 hop-limit=255
+    ICMPv6   : Neighbor Solicitation
+
+[#14] 11:46:03.341  ICMPv6 70 bytes
+    Ethernet : aa:bb:cc:11:22:33 -> dd:ee:ff:44:55:66  (type 0x86dd)
+    IPv6     : fe80::1 -> fe80::2  next-header=60 hop-limit=64
+    ICMPv6   : Echo Request
+
+[#15] 11:46:03.342  TCP   54 bytes
+    Ethernet : aa:bb:cc:11:22:33 -> dd:ee:ff:44:55:66  (type 0x0800)
+    IPv4     : 10.0.0.5 -> 10.0.0.6  proto=TCP ttl=64 len=40 id=1
+    TCP      : 80 (HTTP) -> 443 (HTTPS)  flags=[SYN] seq=0 ack=0 win=8192
+
+==============================================================
+  CAPTURE SUMMARY
+==============================================================
+  Packets : 15
+  Bytes   : 1052  (1.0 KB)
+  Time    : 0.0s  (~5877.7 packets/sec)
+
+  Transport / link protocols
+    TCP                                6   40.0%  ##########
+    ICMPv6                             4   26.7%  ######
+    UDP                                2   13.3%  ###
+    ICMP                               2   13.3%  ###
+    ARP                                1    6.7%  #
+
+  Application protocols (inside the above)
+    DNS                                2   13.3%  ###
+    HTTP                               2   13.3%  ###
+
+  Top source IPs
+    192.168.1.10                       7   46.7%  ###########
+    fe80::1                            3   20.0%  #####
+    8.8.8.8                            1    6.7%  #
+    93.184.216.34                      1    6.7%  #
+    8.8.4.4                            1    6.7%  #
+
+  Top destination IPs
+    192.168.1.10                       3   20.0%  #####
+    93.184.216.34                      3   20.0%  #####
+    fe80::2                            2   13.3%  ###
+    192.168.1.1                        1    6.7%  #
+    8.8.8.8                            1    6.7%  #
+
+  Top ports
+    80 (HTTP)                          4   26.7%  ######
+    53 (DNS)                           2   13.3%  ###
+    443 (HTTPS)                        2   13.3%  ###
+
