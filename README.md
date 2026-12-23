@@ -29,4 +29,3 @@ End-to-end encrypted file transfer in Python (AES-256-GCM, RSA-OAEP, RSA-PSS) wi
 
 Full instructions are in the [Task 2 README](Task2_Secure_File_Transfer/README.md).
 
-    python3 sniffer.py -r sample_capture.pcap
