@@ -15,8 +15,6 @@ Features: TCP flags, ports and services, BPF filters, saving and reading .pcap f
 Tested on Windows (demo mode) and Ubuntu (live capture).
 
 Full instructions, usage and limitations are in the [Task 1 README](RhombixTechnologies_Tasks/task1_network_sniffer/README.md).
-
-Quick demo (no admin rights needed):
 | Task 2 - Secure File Transfer | [Task2_Secure_File_Transfer](Task2_Secure_File_Transfer) | Done |
 
 
